@@ -22,10 +22,7 @@
   card.setAttribute('aria-label', 'Instalação e armazenamento local');
   card.innerHTML = `
     <div class="pwa-top">
-      <div class="pwa-status">
-        <span class="pwa-dot" aria-hidden="true"></span>
-        <span id="pwa-status-text" role="status" aria-live="polite">Demonstração local · dados neste aparelho</span>
-      </div>
+      <span class="pwa-title">Fullmark Hub</span>
       <button class="pwa-toggle" id="pwa-toggle" type="button" aria-expanded="true">Opções</button>
     </div>
     <div class="pwa-content">
@@ -45,7 +42,6 @@
   `;
   document.body.append(card);
 
-  const statusText = card.querySelector('#pwa-status-text');
   const installButton = card.querySelector('#pwa-install');
   const toggleButton = card.querySelector('#pwa-toggle');
   const importFile = card.querySelector('#pwa-import-file');
@@ -54,27 +50,10 @@
   toggleButton.setAttribute('aria-expanded', String(!mobile));
   toggleButton.textContent = mobile ? 'Opções' : 'Recolher';
   let installPrompt = null;
-  let offlineReady = false;
 
-  function updateStatus() {
-    if (!navigator.onLine) {
-      statusText.textContent = offlineReady
-        ? 'Offline · app e documentos disponíveis neste aparelho'
-        : 'Offline · abra o app online uma vez para preparar o uso offline';
-      card.classList.toggle('is-offline', offlineReady);
-      return;
-    }
-    statusText.textContent = offlineReady
-      ? 'App pronto para uso offline · dados neste aparelho'
-      : 'Demonstração local · dados neste aparelho';
-    card.classList.toggle('is-offline', false);
-  }
-
-  window.addEventListener('online', updateStatus);
-  window.addEventListener('offline', updateStatus);
   window.addEventListener('fullmark:storage-error', event => {
     console.error('O armazenamento local do Fullmark Hub não está disponível.', event.detail);
-    statusText.textContent = 'Erro ao salvar dados · verifique o espaço do navegador';
+    window.alert('Não foi possível salvar os dados deste navegador. Verifique o espaço de armazenamento disponível.');
     card.classList.add('has-error');
   });
 
@@ -156,19 +135,9 @@
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('./sw.js')
-      .then(() => navigator.serviceWorker.ready)
-      .then(() => {
-        offlineReady = true;
-        updateStatus();
-      })
       .catch(error => {
         console.error('Falha ao preparar o modo offline do Fullmark Hub.', error);
-        statusText.textContent = 'Não foi possível preparar o modo offline';
         card.classList.add('has-error');
       });
-  } else {
-    statusText.textContent = 'Abra pelo iniciador para instalar e ativar o modo offline';
   }
-
-  updateStatus();
 })();

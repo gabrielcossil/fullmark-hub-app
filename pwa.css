@@ -22,30 +22,12 @@
   gap: 8px;
 }
 
-.pwa-status {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-weight: 550;
-  min-width: 0;
+.pwa-title {
+  font-weight: 600;
+  color: #f7f9fc;
 }
 
-.pwa-status span:last-child {
-  overflow-wrap: anywhere;
-}
-
-.pwa-dot {
-  width: 8px;
-  height: 8px;
-  margin-top: 4px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #49c785;
-  box-shadow: 0 0 0 3px rgba(73,199,133,.15);
-}
-
-.pwa-card.is-offline .pwa-dot { background: #f0ad4e; }
-.pwa-card.has-error .pwa-dot { background: #ff6b65; }
+.pwa-card.has-error { box-shadow: 0 12px 40px rgba(13,20,30,.24), 0 0 0 1px #ff6b65; }
 
 .pwa-actions {
   display: flex;
@@ -85,25 +67,10 @@
 .pwa-details summary { width: fit-content; cursor: pointer; }
 .pwa-details p { margin: 7px 0 1px; color: #d7dce4; }
 
-.demo-banner {
-  padding: 9px 24px;
-  border-bottom: 1px solid #e8cc8d;
-  color: #64490f;
-  background: #fff5dc;
-  font-size: 12px;
-  line-height: 1.4;
-}
-html[data-theme="dark"] .demo-banner {
-  border-color: rgba(235,185,75,.35);
-  color: #f5d992;
-  background: rgba(111,78,18,.24);
-}
-
 .test-lab { display: none !important; }
 body.demo-tools .test-lab { display: block !important; }
 
 @media (max-width: 600px) {
-  .demo-banner { padding: 8px 14px; }
   .pwa-card {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
