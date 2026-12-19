@@ -1,10 +1,16 @@
-const CACHE_NAME = 'fullmark-hub-local-v4';
+const CACHE_NAME = 'fullmark-hub-local-v5';
 const APP_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
   './pwa.js',
   './pwa.css',
+  './css/theme.css',
+  './js/data-articles.js',
+  './js/data-pdf-files.js',
+  './js/data-pdf-pages.js',
+  './js/app.js',
+  './js/form-shim.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './assets/artigo-a01-ficha-demo.pdf',
