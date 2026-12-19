@@ -1,0 +1,38 @@
+FULLMARK HUB — APLICATIVO LOCAL
+
+COMO ABRIR NO MAC
+1. Abra "Abrir-Fullmark.command" com dois cliques.
+2. Se o macOS bloquear o arquivo, clique com o botão direito > Abrir.
+3. Uma aba do navegador abrirá em http://127.0.0.1:8765.
+4. Mantenha a janela do Terminal aberta enquanto usa o app.
+5. Para encerrar, volte ao Terminal e pressione Ctrl+C.
+
+INSTALAÇÃO
+- Chrome/Edge: use "Instalar aplicativo" no próprio app ou o ícone de instalação na barra de endereço.
+- Safari no Mac: Arquivo > Adicionar ao Dock.
+- Abra o app online uma vez para baixar o conteúdo necessário ao modo offline.
+
+ACESSO DEMONSTRATIVO
+E-mail: cliente@fullmark.com.br
+Senha: demo123
+
+O QUE ESTA VERSÃO FAZ
+- Mantém os fluxos de demonstração e exemplos do HTML original.
+- Salva progresso, preferências e anexos no armazenamento local deste navegador.
+- Permite exportar e importar um backup JSON pelo painel "Opções".
+- Permite limpar esses dados pelo botão "Apagar dados".
+- Disponibiliza documentos de exemplo também sem conexão depois da primeira abertura.
+- No celular, recolha ou abra o painel de opções para liberar espaço na tela.
+
+LIMITES IMPORTANTES
+- Esta não é uma conta real: não existe servidor, sincronização entre aparelhos ou atendimento conectado à equipe.
+- A área financeira não cria QR Pix, boleto registrado, checkout nem cobrança pagável. Os valores e registros de pagamento são fictícios.
+- Envios, pagamentos, aprovações e respostas do assistente continuam sendo simulações locais; o Mark não usa um modelo de IA online.
+- O CPF é excluído do salvamento local; os outros dados de demonstração permanecem neste perfil do navegador.
+- Backups incluem dados pessoais e anexos, sem criptografia. Guarde-os em local seguro; a importação substitui os dados atuais deste navegador.
+- Para exibir ferramentas de preview local, abra o endereço com o parâmetro `?demoTools=1`. Isso não é uma barreira de segurança e não deve ser usado como controle de acesso em produção.
+- Links para os artigos originais na internet exigem conexão; as fichas de demonstração ficam disponíveis offline.
+- Os dados ficam no perfil do navegador e podem ser apagados por ele; use "Apagar dados" antes de compartilhar o aparelho.
+
+PRÓXIMA ETAPA PARA PUBLICAÇÃO
+Autenticação de clientes, banco de dados, armazenamento no Drive, e-mail, notificações e pagamentos precisam ser implementados e autorizados no servidor. Este protótipo não envia dados a esses serviços.

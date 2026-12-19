@@ -1,0 +1,115 @@
+.pwa-card {
+  position: fixed;
+  z-index: 90;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 28px));
+  padding: 13px 15px 11px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 17px;
+  color: #f7f9fc;
+  background: rgba(25,31,40,.94);
+  box-shadow: 0 12px 40px rgba(13,20,30,.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font: 12px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.pwa-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pwa-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-weight: 550;
+  min-width: 0;
+}
+
+.pwa-status span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.pwa-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #49c785;
+  box-shadow: 0 0 0 3px rgba(73,199,133,.15);
+}
+
+.pwa-card.is-offline .pwa-dot { background: #f0ad4e; }
+.pwa-card.has-error .pwa-dot { background: #ff6b65; }
+
+.pwa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.pwa-card button {
+  min-height: 30px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pwa-install {
+  color: #fff;
+  background: #0878e8;
+  font-weight: 600 !important;
+}
+
+.pwa-install:disabled { opacity: .6; }
+.pwa-export,
+.pwa-import,
+.pwa-toggle { color: #e4e9f1; background: rgba(255,255,255,.1); }
+.pwa-clear { color: #d7dce4; background: rgba(255,255,255,.1); }
+.pwa-card button:focus-visible,
+.pwa-details summary:focus-visible { outline: 2px solid #8fc5ff; outline-offset: 3px; }
+
+.pwa-toggle { flex: 0 0 auto; min-height: 28px !important; padding: 0 10px !important; }
+.pwa-warning { margin: 8px 0 0; color: #f0d7a8; font-size: 11px; }
+.pwa-content { display: block; }
+.pwa-card.is-collapsed .pwa-content { display: none; }
+.pwa-details { margin-top: 9px; color: #c2c9d3; }
+.pwa-details summary { width: fit-content; cursor: pointer; }
+.pwa-details p { margin: 7px 0 1px; color: #d7dce4; }
+
+.demo-banner {
+  padding: 9px 24px;
+  border-bottom: 1px solid #e8cc8d;
+  color: #64490f;
+  background: #fff5dc;
+  font-size: 12px;
+  line-height: 1.4;
+}
+html[data-theme="dark"] .demo-banner {
+  border-color: rgba(235,185,75,.35);
+  color: #f5d992;
+  background: rgba(111,78,18,.24);
+}
+
+.test-lab { display: none !important; }
+body.demo-tools .test-lab { display: block !important; }
+
+@media (max-width: 600px) {
+  .demo-banner { padding: 8px 14px; }
+  .pwa-card {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(370px, calc(100vw - 24px));
+    padding: 10px 12px;
+  }
+
+  .pwa-card.is-collapsed { width: min(330px, calc(100vw - 24px)); }
+}
